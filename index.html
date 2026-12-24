@@ -58,9 +58,7 @@
   .opt .mk{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--mid);color:var(--deep);
     font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:700}
   .opt .ot{font-family:'Pretendard','Noto Sans KR',sans-serif;font-size:16.5px;font-weight:500}
-  .opt .pair{display:inline-flex;align-items:baseline;gap:10px}
-  .opt .pa{display:inline-block;min-width:5.8em}
-  .opt .psep{color:var(--mid)}
+  .opt .psep{color:var(--mid);margin:0 16px}
   .opt.sel{border-color:var(--deep);background:var(--soft)}
   .opt.sel .mk{background:var(--deep);color:#fff;border-color:var(--deep)}
   .graded .opt{cursor:default}
@@ -309,7 +307,7 @@ function mcqCard(it,i){
   const id="g"+i;
   let o=it.opts.map((t,k)=>{
     const inner = t.includes(' – ')
-      ? `<span class="ot pair"><span class="pa">${t.split(' – ')[0]}</span><span class="psep">–</span><span>${t.split(' – ')[1]}</span></span>`
+      ? `<span class="ot">${t.split(' – ')[0]}<span class="psep">–</span>${t.split(' – ')[1]}</span>`
       : `<span class="ot">${t}</span>`;
     return `<div class="opt" data-k="${k}" onclick="pick('${id}',${k},${it.multi?1:0})"><span class="mk">${k+1}</span>${inner}</div>`;
   }).join("");
