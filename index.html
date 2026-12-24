@@ -58,7 +58,8 @@
   .opt .mk{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--mid);color:var(--deep);
     font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:700}
   .opt .ot{font-family:'Pretendard','Noto Sans KR',sans-serif;font-size:16.5px;font-weight:500}
-  .opt .pa{display:inline-block;text-align:right}
+  .opt .ot.circ{font-size:21px;letter-spacing:2px}
+  .opt .pa{display:inline-block;text-align:left}
   .opt .psep{color:var(--mid);margin:0 14px}
   .opt.sel{border-color:var(--deep);background:var(--soft)}
   .opt.sel .mk{background:var(--deep);color:#fff;border-color:var(--deep)}
@@ -310,9 +311,10 @@ function mcqCard(it,i){
   const maxLeft=paired.length?Math.max(...paired.map(t=>t.split(' – ')[0].length)):0;
   const paW=(maxLeft*0.62+0.4).toFixed(2)+'em';
   let o=it.opts.map((t,k)=>{
-    const inner = t.includes(' – ')
-      ? `<span class="ot"><span class="pa" style="min-width:${paW}">${t.split(' – ')[0]}</span><span class="psep">–</span>${t.split(' – ')[1]}</span>`
-      : `<span class="ot">${t}</span>`;
+    let inner;
+    if(t.includes(' – ')) inner=`<span class="ot"><span class="pa" style="min-width:${paW}">${t.split(' – ')[0]}</span><span class="psep">–</span>${t.split(' – ')[1]}</span>`;
+    else if(/[\u24D0-\u24E9]/.test(t)) inner=`<span class="ot circ">${t}</span>`;
+    else inner=`<span class="ot">${t}</span>`;
     return `<div class="opt" data-k="${k}" onclick="pick('${id}',${k},${it.multi?1:0})"><span class="mk">${k+1}</span>${inner}</div>`;
   }).join("");
   return `<div class="card" id="${id}"><div class="qhead"><div class="qnum">${i+1}</div><div class="qask">${it.ask}</div></div>
